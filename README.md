@@ -16,6 +16,24 @@ Zhi-Wei Sun, On a pair of zeta functions, author’s thirteenth arXiv version, 2
 
 The cutoff $x$ is real and satisfies $x\ge 1{,}793{,}193$.
 
+## Source attribution
+
+Authors: Zhi-Wei Sun
+
+Location: Page eight of the author’s thirteenth arXiv version of On a pair of zeta functions, the opening inequality in Conjecture One dot Two and its modulus four threshold.
+
+Zhi-Wei Sun proposed the modulus four inequality on the basis of computation. The conjecture paragraph gives the threshold and leaves the upper endpoint of the computation unspecified. Sun also gives the Dirichlet series for the related parity sum in the proof of Theorem One dot Five.
+
+Previous manuscript commit: `a863e94de078ef3faf47fab40e15bca783fd809d`
+
+## 中文题面
+
+对正整数 $k$，令 $\Omega(k)$ 为其素因子总数，按重数计，并约定 $\Omega(1)=0$。下式是否对每个实数 $x\ge 1{,}793{,}193$ 成立？
+
+$$
+\#\{k\in\mathbb{Z}_{>0}\mid k\le x,\ 4\mid(k-\Omega(k))\}<\frac{x}{4}.
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
