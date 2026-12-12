@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The real number equal to the threshold is within scope, and real cutoffs between consecutive integers remain within the quantified domain.",
+      "clause": "real-cutoff",
+      "conclusion": "For each cutoff satisfying the premise, the subsequent expression compares its congruence count with one quarter of that cutoff.",
+      "definitions": "The numerical threshold is the value Sun lists for modulus four in the table on page eight.",
+      "dependencies": "The cutoff binder and lower-bound test use Mathlib real numbers and their ordinary order.",
+      "hypotheses": "The premise is the inclusive lower bound of one million seven hundred ninety-three thousand one hundred ninety-three on the real cutoff.",
+      "nonvacuity": "Taking the cutoff equal to the threshold satisfies the premise, so the universal implication has admissible inputs.",
+      "quantifiers": "The universal binder ranges over all real cutoffs, matching the source phrase for any cutoff at or above the threshold.",
+      "scope_and_credit": "Sun supplies this cutoff for modulus four in the first part of Conjecture One dot Two on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval starts at one, includes its upper integer endpoint and also works when the real cutoff is between two integers.",
+      "clause": "positive-integer-domain",
+      "conclusion": "The finite interval supplies the candidate indices for the count before the divisibility filter is applied.",
+      "definitions": "A positive integer is a natural at least one. The natural floor gives the greatest allowable index for a nonnegative cutoff.",
+      "dependencies": "Mathlib supplies the closed natural interval and the natural floor used for the upper endpoint.",
+      "hypotheses": "The cutoff is positive by the source threshold, so using the natural floor gives the same upper bound for natural indices as the real comparison.",
+      "nonvacuity": "At the smallest admissible cutoff the candidate interval begins at one and ends at the threshold, so it is nonempty.",
+      "quantifiers": "At each admissible real cutoff, the finite interval represents every positive integer at most that cutoff exactly once.",
+      "scope_and_credit": "The interval transcribes the positive-integer count in Sun’s first inequality on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime factorization of one is empty and gives zero. A prime square contributes two prime factors counted with multiplicity.",
+      "clause": "prime-factors-with-multiplicity",
+      "conclusion": "The resulting natural number is embedded in the integers as the quantity subtracted in the congruence test.",
+      "definitions": "Mathlib’s arithmetic prime factor count gives the sum of the prime exponents, agreeing with the multiplicity convention on page one.",
+      "dependencies": "The prime factor count is supplied by the Mathlib arithmetic function used in the registered target.",
+      "hypotheses": "Each input comes from the positive-integer interval, where the ordinary prime factorization convention applies.",
+      "nonvacuity": "The domain includes one and four at every admissible cutoff, exercising both the unit convention and repeated prime factors.",
+      "quantifiers": "At each of the positive integer indices under consideration, the same prime factor count is used in the divisibility test.",
+      "scope_and_credit": "Sun defines the total prime factor count in the abstract of the cited version and uses it in Conjecture One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the difference is one and the test fails. An integer difference of zero would satisfy the same divisibility predicate.",
+      "clause": "modulus-four-membership",
+      "conclusion": "A candidate is counted exactly when the difference between the index and its prime factor count is an integer multiple of four.",
+      "definitions": "Divisibility of the integer difference by four expresses congruence modulo four between the index and its prime factor count.",
+      "dependencies": "The two natural values are cast to the integers before subtraction, and Mathlib supplies ordinary integer divisibility.",
+      "hypotheses": "The modulus is fixed at four. Each index is positive and at most the real cutoff by the enclosing interval.",
+      "nonvacuity": "The filter accepts six since the difference is four and rejects one since the difference is one. Both are within every allowed cutoff.",
+      "quantifiers": "The filter applies the divisibility test to each positive integer candidate at each real cutoff in the hypothesis.",
+      "scope_and_credit": "Sun states this exact divisibility test in the first inequality of Conjecture One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integral cutoff the endpoint can contribute to the count. At a nonintegral cutoff the right side still uses the full real cutoff.",
+      "clause": "strict-real-count-bound",
+      "conclusion": "The real value of the count must lie strictly below one quarter of the real cutoff, as in the first inequality on page eight.",
+      "definitions": "The cardinality is the number of elements passing the filter. Its real coercion and the real quotient express the two sides of the comparison.",
+      "dependencies": "The comparison uses Mathlib finite cardinality, the natural-to-real coercion, real division and strict real order.",
+      "hypotheses": "The hypothesis is the real lower bound from Sun’s modulus four threshold, and the set contains only the eligible positive integers.",
+      "nonvacuity": "The threshold is admissible and the filtered interval there contains six, so the count comparison is a substantive assertion.",
+      "quantifiers": "The strict count bound is asserted for every real cutoff satisfying the registered inclusive threshold.",
+      "scope_and_credit": "The strict upper comparison belongs to Sun’s modulus four clause. The subsequent lower comparisons concern their separately specified moduli.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd87ca930f72396b31a12e84132760743b614af029e0783298474f8c15103c77",
+  "repository": "lean4human/L4H-20261212-031303-6C16-PrimeFactorCountCongruenceBiasModuloFour",
+  "reviewer_operation": "site-review-C80R9QzfiCiISW4OMQTr66RX9WSqcbpdukijcFEook0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first inequality of Sun’s Conjecture One dot Two is a complete clause for modulus four. Its strict direction comes from the first display, its inclusive cutoff comes from the accompanying threshold list, and its factor convention comes from the abstract. The manuscript and Lean target preserve the universal real cutoff, the positive integer counting interval, the multiplicity convention and value at one, the integer divisibility test, and the strict comparison with the real quotient. The following display and Remark One dot Seven specify additional questions with distinct moduli.",
+  "source_digest": "8943141c7f52069d2e2842ff5251e3571b747096cc3b1cf46a1639cbc94605cf",
+  "target_id": "proposition"
+}
