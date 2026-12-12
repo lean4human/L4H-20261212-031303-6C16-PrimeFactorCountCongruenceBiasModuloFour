@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031303-6C16-PrimeFactorCountCongruenceBiasModuloFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, let $\\Omega(k)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. Is the following true for every real $x\\ge 1{,}793{,}193$?\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 4\\mid(k-\\Omega(k))\\}<\\frac{x}{4}.\n$$",
+          "title": "Sun’s conjecture on the count of integers congruent to their prime-factor count modulo four",
+          "value": "This conjecture asks whether the count of integers congruent to their prime-factor count modulo four stays strictly below one quarter of the cutoff from the stated threshold onward."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，令 $\\Omega(k)$ 为其素因子总数，按重数计，并约定 $\\Omega(1)=0$。下式是否对每个实数 $x\\ge 1{,}793{,}193$ 成立？\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 4\\mid(k-\\Omega(k))\\}<\\frac{x}{4}.\n$$",
+          "title": "孙智伟关于整数与其素因子总数模四同余的计数猜想",
+          "value": "这一猜想询问，从给定阈值起，与自身素因子总数模四同余的正整数个数，是否始终严格小于截点的四分之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page eight of the author’s thirteenth arXiv version of On a pair of zeta functions, the opening inequality in Conjecture One dot Two and its modulus four threshold.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed the modulus four inequality on the basis of computation. The conjecture paragraph gives the threshold and leaves the upper endpoint of the computation unspecified. Sun also gives the Dirichlet series for the related parity sum in the proof of Theorem One dot Five.",
+        "revision": "a863e94de078ef3faf47fab40e15bca783fd809d",
+        "sha256": "8943141c7f52069d2e2842ff5251e3571b747096cc3b1cf46a1639cbc94605cf"
+      },
+      "state": "preparing",
+      "target_digest": "1c96fa0c0516d63fd56316ab7e882089fd779c1439fde29dfebe9128c8ec380a"
+    }
+  }
 }
