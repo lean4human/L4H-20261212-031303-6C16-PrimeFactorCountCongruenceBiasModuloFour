@@ -31,11 +31,11 @@
         "locator": "Page eight of the author’s thirteenth arXiv version of On a pair of zeta functions, the opening inequality in Conjecture One dot Two and its modulus four threshold.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun proposed the modulus four inequality on the basis of computation. The conjecture paragraph gives the threshold and leaves the upper endpoint of the computation unspecified. Sun also gives the Dirichlet series for the related parity sum in the proof of Theorem One dot Five.",
-        "revision": "a863e94de078ef3faf47fab40e15bca783fd809d",
-        "sha256": "8943141c7f52069d2e2842ff5251e3571b747096cc3b1cf46a1639cbc94605cf"
+        "revision": "26f8f11426197fa94bd875b2720c4169218ba640",
+        "sha256": "28abc7f2ea44fbdfce9244a82311fa8efc4d62cf58093d658a4b61b4f9a8b641"
       },
       "state": "preparing",
-      "target_digest": "1c96fa0c0516d63fd56316ab7e882089fd779c1439fde29dfebe9128c8ec380a"
+      "target_digest": "f230d02f12945c940b59f1ede8dbd3cb9586cdb9cd6face6cd7831c29cb76ed4"
     }
   }
 }
