@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the following true for every real $x\\ge 1{,}793{,}193$?",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (1793193 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,",
+      "id": "positive-integer-domain",
+      "lean_fragment": "(Finset.Icc (1 : ℕ) ⌊x⌋₊).filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\Omega(k)$ count its prime factors with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factors-with-multiplicity",
+      "lean_fragment": "ArithmeticFunction.cardFactors k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4\\mid(k-\\Omega(k))\\}<\\frac{x}{4}.",
+      "id": "modulus-four-membership",
+      "lean_fragment": "(fun (k : ℕ) => (4 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 4\\mid(k-\\Omega(k))\\}<\\frac{x}{4}.\n$$",
+      "id": "strict-real-count-bound",
+      "lean_fragment": "(((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n      (fun (k : ℕ) => (4 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))).card : ℝ) <\n      x / 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26f8f11426197fa94bd875b2720c4169218ba640",
+  "reading": {
+    "en": {
+      "contribution": "The target records an inclusive real threshold, the positive integers at most the cutoff, the integer divisibility test and the strict upper bound on their count.",
+      "credit": "Zhi-Wei Sun posed this conjecture on page eight of the thirteenth arXiv version of On a pair of zeta functions. Page twenty gives a related parity identity in the proof of Theorem One dot Five.",
+      "motivation": "Sun’s computations led him to ask whether, from one million seven hundred ninety-three thousand one hundred ninety-three onward, the number of positive integers congruent modulo four to their own prime factor count with multiplicity is always strictly below one quarter of the real cutoff.",
+      "statement": "For a positive integer $k$, let $\\Omega(k)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. Is the following true for every real $x\\ge 1{,}793{,}193$?\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 4\\mid(k-\\Omega(k))\\}<\\frac{x}{4}.\n$$",
+      "title": "Sun’s conjecture on the count of integers congruent to their prime-factor count modulo four"
+    },
+    "zh": {
+      "contribution": "这一形式化明确了包含端点的实数下界、不超过截点的正整数区间、整数差的整除条件，以及计数的严格上界。",
+      "credit": "孙智伟在《一对泽塔函数》作者的 arXiv 第十三版第八页提出该猜想，并在第二十页定理一点五的证明中给出相关的奇偶级数恒等式。",
+      "motivation": "孙智伟根据计算提出疑问。从一百七十九万三千一百九十三起，与自身按重数计算的素因子总数模四同余的正整数个数，是否始终严格小于实数截点的四分之一？",
+      "statement": "对正整数 $k$，令 $\\Omega(k)$ 为其素因子总数，按重数计，并约定 $\\Omega(1)=0$。下式是否对每个实数 $x\\ge 1{,}793{,}193$ 成立？\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0}\\mid k\\le x,\\ 4\\mid(k-\\Omega(k))\\}<\\frac{x}{4}.\n$$",
+      "title": "孙智伟关于整数与其素因子总数模四同余的计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031303-6C16-PrimeFactorCountCongruenceBiasModuloFour",
+  "review_scope": {
+    "boundary_cases": "Equality at the cutoff threshold is included. An integral cutoff includes its endpoint and a nonintegral cutoff includes all positive integers up to its floor. The index one has prime factor count zero, so it fails the modulus four test.",
+    "correspondence": {
+      "conclusion": "The cardinality of the positive integers at most the cutoff whose difference from their prime factor count is divisible by four is strictly less than one quarter of the real cutoff.",
+      "correspondence": "The closed natural interval up to the natural floor gives the candidate positive integers. The filter uses the difference in the integers and the cardinality is coerced to a real for the final comparison.",
+      "definitions": "Sun defines the capital omega function on page one as the number of prime factors with multiplicity. The count of the prime factors of one is zero because its prime factorization is empty.",
+      "hypotheses": "The cutoff is any real number at least one million seven hundred ninety-three thousand one hundred ninety-three, including equality at that endpoint.",
+      "reviewer": "site-review-td9K9ZTm2ydk5WcQZXrCGDmLqzU5Ph5U_DXe9yocP84",
+      "scope": "The target covers the first inequality of Conjecture One dot Two and its specified modulus four threshold. The later inequality has its own list of moduli and thresholds. Remark One dot Seven treats modulus nineteen separately.",
+      "source_statement": "On page eight of the thirteenth arXiv version, the opening inequality in Sun’s Conjecture One dot Two compares the modulus four congruence count to one quarter of the cutoff and supplies its numerical threshold below the display."
+    },
+    "dependencies": "The declared proposition uses Mathlib for the real and integer domains, natural floor, closed finite interval, arithmetic prime factor count, integer divisibility and finite cardinality. The management record cites Sun’s parity identity as context.",
+    "domains": "The cutoff and the final comparison are real. The filtered integers are represented by positive naturals and both operands of the difference are embedded in the integers before divisibility is tested.",
+    "nonvacuity": "The threshold itself satisfies the premise and gives a finite candidate interval starting at one. At that cutoff the interval contains the index one, which the filter excludes, and the index six, whose prime factor count is two and which the filter includes.",
+    "preparer": "site-publication-26f8f11426197fa94bd875b2720c4169218ba640",
+    "reviewer": "site-review-td9K9ZTm2ydk5WcQZXrCGDmLqzU5Ph5U_DXe9yocP84",
+    "source_sha256": "28abc7f2ea44fbdfce9244a82311fa8efc4d62cf58093d658a4b61b4f9a8b641",
+    "target_digest": "f230d02f12945c940b59f1ede8dbd3cb9586cdb9cd6face6cd7831c29cb76ed4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight of the author’s thirteenth arXiv version of On a pair of zeta functions, the opening inequality in Conjecture One dot Two and its modulus four threshold.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the modulus four inequality on the basis of computation. The conjecture paragraph gives the threshold and leaves the upper endpoint of the computation unspecified. Sun also gives the Dirichlet series for the related parity sum in the proof of Theorem One dot Five.",
+    "revision": "26f8f11426197fa94bd875b2720c4169218ba640",
+    "sha256": "28abc7f2ea44fbdfce9244a82311fa8efc4d62cf58093d658a4b61b4f9a8b641"
+  },
+  "source_digest": "28abc7f2ea44fbdfce9244a82311fa8efc4d62cf58093d658a4b61b4f9a8b641",
+  "sources": {
+    "README.md": {
+      "sha256": "28abc7f2ea44fbdfce9244a82311fa8efc4d62cf58093d658a4b61b4f9a8b641"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (1793193 : ℝ) ≤ x →\n    (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n      (fun (k : ℕ) => (4 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))).card : ℝ) <\n      x / 4\n",
+    "state": "preparing",
+    "target_digest": "f230d02f12945c940b59f1ede8dbd3cb9586cdb9cd6face6cd7831c29cb76ed4"
+  },
+  "target_id": "proposition"
+}

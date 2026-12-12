@@ -24,6 +24,30 @@
           "value": "这一猜想询问，从给定阈值起，与自身素因子总数模四同余的正整数个数，是否始终严格小于截点的四分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality at the cutoff threshold is included. An integral cutoff includes its endpoint and a nonintegral cutoff includes all positive integers up to its floor. The index one has prime factor count zero, so it fails the modulus four test.",
+        "correspondence": {
+          "conclusion": "The cardinality of the positive integers at most the cutoff whose difference from their prime factor count is divisible by four is strictly less than one quarter of the real cutoff.",
+          "correspondence": "The closed natural interval up to the natural floor gives the candidate positive integers. The filter uses the difference in the integers and the cardinality is coerced to a real for the final comparison.",
+          "definitions": "Sun defines the capital omega function on page one as the number of prime factors with multiplicity. The count of the prime factors of one is zero because its prime factorization is empty.",
+          "hypotheses": "The cutoff is any real number at least one million seven hundred ninety-three thousand one hundred ninety-three, including equality at that endpoint.",
+          "reviewer": "site-review-td9K9ZTm2ydk5WcQZXrCGDmLqzU5Ph5U_DXe9yocP84",
+          "scope": "The target covers the first inequality of Conjecture One dot Two and its specified modulus four threshold. The later inequality has its own list of moduli and thresholds. Remark One dot Seven treats modulus nineteen separately.",
+          "source_statement": "On page eight of the thirteenth arXiv version, the opening inequality in Sun’s Conjecture One dot Two compares the modulus four congruence count to one quarter of the cutoff and supplies its numerical threshold below the display."
+        },
+        "dependencies": "The declared proposition uses Mathlib for the real and integer domains, natural floor, closed finite interval, arithmetic prime factor count, integer divisibility and finite cardinality. The management record cites Sun’s parity identity as context.",
+        "domains": "The cutoff and the final comparison are real. The filtered integers are represented by positive naturals and both operands of the difference are embedded in the integers before divisibility is tested.",
+        "evidence": {
+          "audit_sha256": "f7945227587c545da52090b5a3ea4a7622b8bf83f6b273baa1a8a047799bb50b",
+          "owner_pull_request": 2,
+          "proposal_sha256": "50764af964fdc3263e58bfd40d9f634d24170a741f33b469fc2971f8290f5e27"
+        },
+        "nonvacuity": "The threshold itself satisfies the premise and gives a finite candidate interval starting at one. At that cutoff the interval contains the index one, which the filter excludes, and the index six, whose prime factor count is two and which the filter includes.",
+        "preparer": "site-publication-26f8f11426197fa94bd875b2720c4169218ba640",
+        "reviewer": "site-review-td9K9ZTm2ydk5WcQZXrCGDmLqzU5Ph5U_DXe9yocP84",
+        "source_sha256": "28abc7f2ea44fbdfce9244a82311fa8efc4d62cf58093d658a4b61b4f9a8b641",
+        "target_digest": "f230d02f12945c940b59f1ede8dbd3cb9586cdb9cd6face6cd7831c29cb76ed4"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "26f8f11426197fa94bd875b2720c4169218ba640",
         "sha256": "28abc7f2ea44fbdfce9244a82311fa8efc4d62cf58093d658a4b61b4f9a8b641"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f230d02f12945c940b59f1ede8dbd3cb9586cdb9cd6face6cd7831c29cb76ed4"
     }
   }
